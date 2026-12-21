@@ -1,6 +1,6 @@
 import Link from 'next/link'
-import React from 'react'
-import Spacer from '../../../../components/Spacer'
+import { Arrow, Label } from '../Editorial'
+import styles from '../../editorial.module.css'
 
 const SPEAK_X_URL = 'https://speak-x.com/'
 
@@ -58,52 +58,46 @@ const SectionHeading: React.FC<{ label: string; children: React.ReactNode }> = (
   label,
   children,
 }) => (
-  <h3>
-    <span className="block text uppercase tracking-widest">{label}</span>
-    <span className="block title mt-extrasmall">{children}</span>
-  </h3>
+  <>
+    <span className={styles.mono}>{label}</span>
+    <h3>{children}</h3>
+  </>
 )
 
 const SpeakXCaseStudy: React.FC = () => {
   return (
-    <article id="speak-x">
-      <div className="text uppercase tracking-widest">Case study № 01</div>
-      <Spacer size="small" />
-      <h2 className="section">Speak-X. The last chapter, moved to the front.</h2>
-      <Spacer size="large" />
+    <article id="speak-x" className={styles.study}>
+      <Label>Case study № 01</Label>
+      <h2>Speak-X. The last chapter, moved to the front.</h2>
 
-      <section id="overview" className="border-b-4 border-black pb-medium">
+      <section id="overview">
         <SectionHeading label="01 / Overview">Three languages. One engine.</SectionHeading>
-        <Spacer size="medium" />
-        <div className="text space-y-3">
+        <div>
           <p>
             Speak-X is the home of three language platforms: Pričaj Mađarski for Hungarian, Govori
-            slovensko for Slovenian and English Please for British English. They are made for
-            adults who need the language for something. An interview, a job, a move.
+            slovensko for Slovenian and English Please for British English. They are made for adults
+            who need the language for something. An interview, a job, a move.
           </p>
           <p>
             On all three you speak from the first lesson. A few minutes a day with an AI tutor, by
             voice or by text, in the browser or on Telegram.
           </p>
         </div>
-        <Spacer size="medium" />
-        <dl className="grid grid-cols-3 gap-small">
+        <dl className={styles.figures}>
           {figures.map(figure => (
             <div key={figure.label} className="flex flex-col-reverse justify-end">
-              <dt className="text">{figure.label}</dt>
-              <dd className="section">{figure.value}</dd>
+              <dt>{figure.label}</dt>
+              <dd>{figure.value}</dd>
             </div>
           ))}
         </dl>
       </section>
-      <Spacer size="medium" />
 
-      <section id="problem" className="border-b-4 border-black pb-medium">
+      <section id="problem">
         <SectionHeading label="02 / Problem">
           Conversation waits in the last chapter.
         </SectionHeading>
-        <Spacer size="medium" />
-        <div className="text space-y-3">
+        <div>
           <p>A clerk at the consulate asks where you were born. In Hungarian.</p>
           <p>
             You know the answer. You know the words, too. You have read them more often than you
@@ -114,21 +108,17 @@ const SpeakXCaseStudy: React.FC = () => {
             Most people understand more than they can say, and most courses are in no hurry to
             change that. Conversation is kept for the last chapter.
           </p>
-          <p className="font-bold">
-            An adult with an interview this month will not read that far.
-          </p>
+          <p className="font-bold">An adult with an interview this month will not read that far.</p>
           <p>
-            The same goes for the first shift in Slovenia and the job interview in English. You
-            need the sentences for this month. The textbook has them down for the last chapter.
+            The same goes for the first shift in Slovenia and the job interview in English. You need
+            the sentences for this month. The textbook has them down for the last chapter.
           </p>
         </div>
       </section>
-      <Spacer size="medium" />
 
-      <section id="solution" className="border-b-4 border-black pb-medium">
+      <section id="solution">
         <SectionHeading label="03 / Solution">Chapter one is a conversation.</SectionHeading>
-        <Spacer size="medium" />
-        <div className="text space-y-3">
+        <div>
           <p>We moved the last chapter to the front.</p>
           <p>
             You pick a situation (the citizenship interview, the job interview, the shift, the
@@ -136,7 +126,7 @@ const SpeakXCaseStudy: React.FC = () => {
             writing. It corrects you in the language you already speak, remembers where you slipped
             and reads the right answer aloud.
           </p>
-          <p>What sits around the conversation:</p>
+          <p>Here’s what happens between conversations.</p>
           <ul className="list-disc pl-5 space-y-2">
             {aroundTheConversation.map(item => (
               <li key={item.title}>
@@ -145,10 +135,9 @@ const SpeakXCaseStudy: React.FC = () => {
             ))}
           </ul>
           <p>
-            Now the part we geek out about.{' '}
-            <span className="font-bold">Under all three platforms there is one engine</span>:
-            lessons, words, review, idioms, progress, sign-in, subscriptions, even the emails. A
-            language is a package on top: its content, its voice, its look. The languages it
+            Now the part we geek out about. <strong>All three platforms run on one engine.</strong>{' '}
+            It handles lessons, words, review, idioms, progress, sign-in, subscriptions, and even
+            the emails. Each language brings its own content, voice and look. The languages it
             explains in are packs, added one by one.
           </p>
           <p>
@@ -157,17 +146,15 @@ const SpeakXCaseStudy: React.FC = () => {
           </p>
         </div>
       </section>
-      <Spacer size="medium" />
 
-      <section id="results" className="border-b-4 border-black pb-medium">
+      <section id="results">
         <SectionHeading label="04 / Results">
           The next language does not start from page one.
         </SectionHeading>
-        <Spacer size="medium" />
-        <div className="text space-y-3">
+        <div>
           <p>
-            Three platforms run on that engine, each with its own site, its own Telegram bot and
-            its own prices.
+            Three platforms run on that engine, each with its own site, its own Telegram bot and its
+            own prices.
           </p>
           <ul className="space-y-2">
             {platforms.map(platform => (
@@ -177,7 +164,7 @@ const SpeakXCaseStudy: React.FC = () => {
                   href={platform.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="underline hover:text-orange-dark transition"
+                  className="underline underline-offset-4"
                 >
                   {platform.domain}
                 </a>
@@ -191,39 +178,27 @@ const SpeakXCaseStudy: React.FC = () => {
           </p>
         </div>
       </section>
-      <Spacer size="medium" />
 
       <section id="visit">
         <SectionHeading label="05 / Next chapter">
           The next chapter is not ours to pick.
         </SectionHeading>
-        <Spacer size="medium" />
-        <div className="text space-y-3">
+        <div>
           <p>
-            The next platform is decided by who asks for it. A language you cannot find, a school,
-            a company with staff to teach.
+            The next platform is decided by who asks for it. A language you cannot find, a school, a
+            company with staff to teach.
           </p>
           <p>
             The clerk will still ask where you were born. We only moved the chapter where you
             answer.
           </p>
         </div>
-        <Spacer size="medium" />
-        <div className="flex justify-center">
-          <a
-            href={SPEAK_X_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="bg-black text-white py-3 px-6 rounded-lg text-lg font-semibold"
-          >
-            {'Open Speak-X →'}
+        <div className={styles.actions}>
+          <a href={SPEAK_X_URL} target="_blank" rel="noopener noreferrer" className={styles.button}>
+            Open Speak-X <Arrow />
           </a>
-        </div>
-        <Spacer size="medium" />
-        <div className="text text-center">
-          Need an engine like this under your own product?{' '}
-          <Link href="/#contact" className="underline hover:text-orange-dark transition">
-            {'Talk to us →'}
+          <Link href="/#contact" className={styles.link}>
+            Talk to us <Arrow />
           </Link>
         </div>
       </section>

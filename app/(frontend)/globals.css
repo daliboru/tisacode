@@ -2,7 +2,11 @@
 @tailwind components;
 @tailwind utilities;
 
-
+@media (prefers-reduced-motion: no-preference) {
+  html:has(main#main) {
+    scroll-behavior: smooth;
+  }
+}
 
 /* Webkit browsers */
 .scrollable-container::-webkit-scrollbar {
