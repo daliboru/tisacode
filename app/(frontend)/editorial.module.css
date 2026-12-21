@@ -236,14 +236,13 @@
   gap: 1.55em;
   padding: 0.85em 1.4em;
   border-radius: 3px;
-  transition:
-    background 180ms,
-    color 180ms;
+  /* Swap both colours together. Interpolating them loses contrast mid-hover. */
 }
 .button:disabled {
   opacity: 0.55;
 }
-.button:hover {
+.button:enabled:hover,
+a.button:hover {
   background: #ff850e;
   color: #111;
 }
@@ -256,7 +255,7 @@
   aspect-ratio: 2.25;
   object-fit: cover;
   object-position: center 59%;
-  margin-top: clamp(38px, 5.6vh, 85px);
+  margin-block: clamp(24px, 4vh, 60px);
 }
 
 .chapter {

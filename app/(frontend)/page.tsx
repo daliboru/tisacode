@@ -9,6 +9,7 @@ import Services from './_components/landing/Services'
 import WorkPhilosophy from './_components/landing/WorkPhilosophy'
 import Assembly from './_components/landing/assembly/Assembly'
 import { Arrow, Label } from './_components/Editorial'
+import Entry from './_components/guide/Entry'
 import { pageMetadata } from './metadata'
 import styles from './editorial.module.css'
 
@@ -26,41 +27,8 @@ export default function HomePage() {
     <div className={styles.spread} id="top">
       <Menu />
       <Assembly />
-      <main className={styles.copy} id="main">
-        <section className={styles.intro}>
-          <Label>Product &amp; technology consultancy</Label>
-          <h1>
-            You flip the hallway switch and the{' '}
-            <span className={styles.underline}>
-              bathroom
-              <svg viewBox="0 0 225 15" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M3 12C55 4 151 1 221 6" />
-              </svg>
-            </span>{' '}
-            light comes on.
-          </h1>
-          <p>Nobody remembers who wired it. Nobody wants to touch it.</p>
-          <p>
-            We help established businesses change the software they rely on. We also help founders
-            launch new products. We build and run a few of our own.
-          </p>
-          <div className={styles.actions}>
-            <Link className={styles.button} href="#contact">
-              Let’s talk <Arrow />
-            </Link>
-            <Link className={styles.link} href="#work">
-              See our work <Arrow direction="down" />
-            </Link>
-          </div>
-          <Image
-            className={styles.hallway}
-            src={hallway}
-            alt="A silhouette passing behind a row of lit hallway windows"
-            sizes="(max-width: 799px) 90vw, 43vw"
-            placeholder="blur"
-            priority
-          />
-        </section>
+      <main className={styles.copy} id="main" tabIndex={-1}>
+        <Entry />
 
         <section id="work" className={`${styles.chapter} ${styles.summit}`} data-pose={1 / 3}>
           <Label>01 / Client work</Label>
@@ -130,6 +98,14 @@ export default function HomePage() {
         <section className={styles.chapter} id="contact" data-pose={9}>
           <Label>Contact</Label>
           <h2>Every system has a switch nobody touches.</h2>
+          <p>You flip the hallway switch and the bathroom light comes on. Nobody remembers who wired it.</p>
+          <Image
+            className={styles.hallway}
+            src={hallway}
+            alt="A silhouette passing behind a row of lit hallway windows"
+            sizes="(max-width: 799px) 90vw, 43vw"
+            placeholder="blur"
+          />
           <p className={styles.lead}>Show us yours.</p>
           <ContactForm />
         </section>

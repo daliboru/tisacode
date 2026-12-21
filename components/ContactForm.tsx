@@ -1,13 +1,15 @@
 'use client'
 
 import { useForm, ValidationError } from '@formspree/react'
+import { useState } from 'react'
 import { Arrow } from '@/app/(frontend)/_components/Editorial'
 import styles from '@/app/(frontend)/editorial.module.css'
 
 const formId = 'xyzyezgv'
 
-function ContactForm() {
+function ContactForm({ summary }: { summary?: string }) {
   const [state, handleSubmit] = useForm(formId)
+  const [message, setMessage] = useState('')
 
   if (state.succeeded) {
     return (
@@ -28,7 +30,23 @@ function ContactForm() {
       <input id="email" type="email" name="email" autoComplete="email" required />
       <ValidationError prefix="Email" field="email" errors={state.errors} />
       <label htmlFor="message">What’s going on?</label>
-      <textarea id="message" name="message" rows={4} required />
+      {summary && (
+        <button
+          type="button"
+          className={styles.link}
+          onClick={() => setMessage(message ? '' : summary)}
+        >
+          {message ? 'Clear message' : 'Add a suggested summary'}
+        </button>
+      )}
+      <textarea
+        id="message"
+        name="message"
+        rows={summary ? 7 : 4}
+        required
+        value={message}
+        onChange={event => setMessage(event.target.value)}
+      />
       <ValidationError prefix="Message" field="message" errors={state.errors} />
       <div role="alert">
         <ValidationError errors={state.errors} />
