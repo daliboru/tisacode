@@ -2,13 +2,11 @@ import Link from 'next/link'
 import { Arrow } from '../Editorial'
 import styles from '../../editorial.module.css'
 
-const hungarianUrl = 'https://www.pricajmadjarski.com/'
-
 const platforms = [
   {
     name: 'Pričaj Mađarski',
     detail: 'Hungarian for a citizenship interview',
-    href: hungarianUrl,
+    href: 'https://www.pricajmadjarski.com/',
   },
   {
     name: 'Govori slovensko',
@@ -99,7 +97,7 @@ export default function SpeakXCaseStudy() {
         <SectionHeading label="04 / Usage">Pričaj Mađarski.</SectionHeading>
         <dl className={styles.figures}>
           <div>
-            <dt>Telegram users</dt>
+            <dt>Users across web and Telegram</dt>
             <dd>500+</dd>
           </div>
           <div>
@@ -107,18 +105,7 @@ export default function SpeakXCaseStudy() {
             <dd>2,000+</dd>
           </div>
         </dl>
-        <p className={styles.source}>
-          Figures reported by{' '}
-          <a
-            href={hungarianUrl}
-            className="underline underline-offset-4"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Pričaj Mađarski
-          </a>
-          , our Hungarian platform. Checked 21 December 2026.
-        </p>
+        <p className={styles.source}>Figures for our Hungarian platform as of December 2026.</p>
       </section>
 
       <section id="visit">
