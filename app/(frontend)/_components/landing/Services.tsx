@@ -52,12 +52,8 @@ export default function Services() {
       <Label>Services</Label>
       <h2>What we do.</h2>
       <p className={styles.lead}>
-        We run{' '}
-        <a href="#speak-x" className="underline underline-offset-4">
-          Speak-X
-        </a>
-        , our own language learning business. We pay for the ads, test subscription prices and see
-        who comes back for lesson two. The ad bill arrives either way.
+        We test product ideas with customers, design and build new software, and modernise the
+        systems your business already runs on.
       </p>
       {services.map(({ title, audience, body, offers }) => (
         <div key={audience} className={styles.audience}>

@@ -2,6 +2,8 @@
 
 import Image from 'next/image'
 import { useEffect, useRef, useState } from 'react'
+import machine from '@/public/images/machine.webp'
+import parts from '@/public/images/machine-parts.webp'
 import { Arrow } from '../../Editorial'
 import { height, makeRenderer, width } from './draw'
 import styles from './assembly.module.css'
@@ -26,6 +28,7 @@ export default function Assembly() {
     const sections = Array.from(main.querySelectorAll<HTMLElement>('[data-step]'))
     const mobile = matchMedia('(max-width: 799px)')
     const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+    let atlas: HTMLImageElement | undefined
     let draw: ReturnType<typeof makeRenderer> | undefined
     let stops: number[] = []
     let active: HTMLElement | undefined
@@ -49,8 +52,7 @@ export default function Assembly() {
         active = rule
         active?.setAttribute('data-active', '')
       }
-      if (!context || reduced.matches) return
-      draw ??= makeRenderer(context)
+      if (!draw || reduced.matches) return
       draw(step)
       if (element.dataset.ready === undefined) element.dataset.ready = ''
     }
@@ -76,9 +78,21 @@ export default function Assembly() {
         }),
       ]
       if (context && !reduced.matches) {
-        const density = Math.min(2.5, Math.max(1.5, window.devicePixelRatio))
+        // Keep the server-rendered poster visible until the moving parts are
+        // ready. Reduced motion and failed image requests both keep the poster.
+        if (!atlas) {
+          const image = new window.Image()
+          image.onload = () => {
+            draw = makeRenderer(context, image)
+            lastStep = -1
+            schedule()
+          }
+          atlas = image
+          image.src = parts.src
+        }
+        const density = Math.min(2, Math.max(1.5, window.devicePixelRatio))
         const fitted = Math.min(element.clientWidth, (element.clientHeight * width) / height)
-        const size = Math.min(width * 2.5, Math.round(fitted * density))
+        const size = Math.min(width * 2, Math.round(fitted * density))
         if (size !== element.width) {
           element.width = size
           element.height = Math.round((size * height) / width)
@@ -101,6 +115,7 @@ export default function Assembly() {
     measure()
     return () => {
       cancelAnimationFrame(frame)
+      if (atlas) atlas.onload = null
       active?.removeAttribute('data-active')
       observer.disconnect()
       window.removeEventListener('scroll', schedule)
@@ -110,7 +125,7 @@ export default function Assembly() {
   }, [])
 
   return (
-    <aside className={styles.panel} ref={panel} aria-label="System assembly">
+    <aside className={styles.panel} ref={panel} aria-label="The invention machine">
       <div className={styles.statement}>
         Wired <span>to be</span> <br />
         rewired.
@@ -118,14 +133,7 @@ export default function Assembly() {
       <div className={styles.stage} aria-hidden="true">
         <div className={styles.model}>
           <canvas ref={canvas} width={width} height={height} />
-          <Image
-            src="/images/assembly.webp"
-            alt=""
-            width={width}
-            height={height}
-            unoptimized
-            priority
-          />
+          <Image src={machine} alt="" unoptimized priority />
         </div>
         <i />
         <i />
