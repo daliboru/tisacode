@@ -17,7 +17,7 @@ const inter = localFont({
 export const metadata: Metadata = {
   title: 'Tisacode - product engineering for tech businesses',
   description:
-    'We build new software products for tech businesses and rewire the ones already running. MVPs, audits, legacy modernisation, team enablement.',
+    'Tisacode helps founders test ideas and bring software products to market. We build MVPs, modernise existing systems and test where AI saves time.',
 }
 
 export default function RootLayout({
