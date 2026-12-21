@@ -36,7 +36,7 @@ const principles = [
 
 export default function WorkPhilosophy() {
   return (
-    <section className={styles.chapter} id="approach">
+    <section className={styles.chapter} id="approach" data-pose={1.5}>
       <Label>How we work</Label>
       <h2>House rules.</h2>
       <p className={styles.lead}>
@@ -45,7 +45,7 @@ export default function WorkPhilosophy() {
       </p>
       <ol className={styles.rules}>
         {principles.map(({ part, title, text }, index) => (
-          <li key={part} data-step>
+          <li key={part} data-pose={index + 2}>
             <span className={styles.mono}>
               0{index + 1} / {part}
             </span>

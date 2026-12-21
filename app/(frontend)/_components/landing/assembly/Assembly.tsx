@@ -1,6 +1,7 @@
 'use client'
 
 import Image from 'next/image'
+import Link from 'next/link'
 import { useEffect, useRef, useState } from 'react'
 import machine from '@/public/images/machine.webp'
 import parts from '@/public/images/machine-parts.webp'
@@ -8,29 +9,28 @@ import { Arrow } from '../../Editorial'
 import { height, makeRenderer, width } from './draw'
 import styles from './assembly.module.css'
 
-const phases = [
-  { name: 'The whole', link: '#services' },
-  { name: 'Deconstruction', link: '#approach' },
-  { name: 'Understanding', link: '#speak-x' },
-  { name: 'Rewiring', link: '#contact' },
-  { name: 'Reassembled', link: '#top' },
-]
+const phases = ['The whole', 'Deconstruction', 'Understanding', 'Rewiring', 'Reassembled']
 
 export default function Assembly() {
   const panel = useRef<HTMLElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const [phase, setPhase] = useState(0)
+  const [next, setNext] = useState('#work')
 
   useEffect(() => {
+    const container = panel.current!
     const element = canvas.current!
     const context = element.getContext('2d')
     const main = document.getElementById('main')!
-    const sections = Array.from(main.querySelectorAll<HTMLElement>('[data-step]'))
+    const sections = Array.from(main.querySelectorAll<HTMLElement>('section[id]'))
+    const poses = Array.from(main.querySelectorAll<HTMLElement>('[data-pose]'))
+    const rules = main.querySelectorAll<HTMLElement>('li[data-pose]')
     const mobile = matchMedia('(max-width: 799px)')
     const reduced = matchMedia('(prefers-reduced-motion: reduce)')
     let atlas: HTMLImageElement | undefined
     let draw: ReturnType<typeof makeRenderer> | undefined
-    let stops: number[] = []
+    let anchors: { y: number; link: string }[] = []
+    let stops: { y: number; pose: number }[] = []
     let active: HTMLElement | undefined
     let frame = 0
     let lastStep = -1
@@ -40,13 +40,18 @@ export default function Assembly() {
     function paint() {
       frame = 0
       const scroll = Math.max(0, window.scrollY)
-      const i = stops.findIndex(position => position > scroll)
-      const step =
-        i < 1 ? stops.length - 1 : i - 1 + (scroll - stops[i - 1]) / (stops[i] - stops[i - 1])
+      setNext(anchors.find(anchor => anchor.y > scroll + 1)?.link ?? '#top')
+
+      const i = stops.findLastIndex(stop => stop.y <= scroll)
+      const from = stops[i]
+      const to = stops[i + 1]
+      const step = to
+        ? from.pose + ((scroll - from.y) / (to.y - from.y)) * (to.pose - from.pose)
+        : from.pose
       if (step === lastStep) return
       lastStep = step
       setPhase(step < 0.48 ? 0 : step < 1.65 ? 1 : step < 7.45 ? 2 : step < 8.8 ? 3 : 4)
-      const rule = sections[Math.round(step) - 1]
+      const rule = rules[Math.round(step) - 2]
       if (active !== rule) {
         active?.removeAttribute('data-active')
         active = rule
@@ -62,21 +67,31 @@ export default function Assembly() {
     }
 
     function measure() {
-      const top = mobile.matches ? panel.current!.offsetHeight : 0
+      if (!container.isConnected) return
+      const top = mobile.matches ? container.offsetHeight : 0
       const focus = top + (window.innerHeight - top) * 0.46
       const end = document.documentElement.scrollHeight - window.innerHeight
-      stops = [
-        0,
-        ...sections.map((section, index) => {
-          const rect = section.getBoundingClientRect()
-          // Reserve a distinct stop even on very tall displays.
-          const limit = end - (sections.length - index - 1)
-          return Math.min(
-            limit,
-            Math.max(index + 1, window.scrollY + rect.top + Math.min(rect.height / 2, 155) - focus),
-          )
-        }),
-      ]
+      const margin = parseFloat(getComputedStyle(sections[0]).scrollMarginTop)
+      // Caption links follow native anchor destinations, independent of the
+      // drawing. A long chapter can span a fraction of a pose, or several.
+      anchors = sections.map(section => ({
+        link: '#' + section.id,
+        y: Math.min(end, window.scrollY + section.getBoundingClientRect().top - margin),
+      }))
+      stops = [{ y: 0, pose: 0 }]
+      poses.forEach((element, index) => {
+        const rect = element.getBoundingClientRect()
+        // Centre the rules in the visible area. On short screens a chapter
+        // must reach its pose by the time its native anchor comes to rest.
+        const offset = element.matches('li')
+          ? focus - Math.min(rect.height / 2, 155)
+          : Math.max(margin, focus - 155)
+        const position = window.scrollY + rect.top - offset
+        // Reserve a distinct stop even on very tall displays.
+        const limit = end - (poses.length - index - 1)
+        const y = Math.max(stops[index].y + 1, Math.min(limit, position))
+        stops.push({ y, pose: Number(element.dataset.pose) })
+      })
       if (context && !reduced.matches) {
         // Keep the server-rendered poster visible until the moving parts are
         // ready. Reduced motion and failed image requests both keep the poster.
@@ -108,7 +123,7 @@ export default function Assembly() {
     const observer = new ResizeObserver(measure)
     observer.observe(main)
     observer.observe(element)
-    sections.forEach(section => observer.observe(section))
+    poses.forEach(element => observer.observe(element))
     window.addEventListener('scroll', schedule, { passive: true })
     window.addEventListener('resize', measure)
     reduced.addEventListener('change', measure)
@@ -144,12 +159,12 @@ export default function Assembly() {
         <span>
           <b>Fig. 0{phase + 1}</b>
           <i />
-          {phases[phase].name}
+          {phases[phase]}
         </span>
-        <a href={phases[phase].link}>
-          {phase === 4 ? 'Back to top' : 'Scroll to rewire'}
-          <Arrow direction={phase === 4 ? 'up' : 'down'} />
-        </a>
+        <Link href={next}>
+          {next === '#top' ? 'Back to top' : 'Scroll to rewire'}
+          <Arrow direction={next === '#top' ? 'up' : 'down'} />
+        </Link>
       </div>
     </aside>
   )

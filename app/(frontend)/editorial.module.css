@@ -86,7 +86,7 @@
 .nav button[aria-expanded='true'] svg {
   transform: rotate(180deg);
 }
-.products {
+.work {
   position: relative;
 }
 .dropdown {
@@ -95,12 +95,15 @@
   right: 0;
   color: white;
   background: var(--ink);
-  min-width: 10em;
+  width: 13em;
 }
 .dropdown a {
   padding: 0.3em 1em;
   width: 100%;
   justify-content: space-between;
+}
+.dropdown a + a {
+  border-top: 1px solid #ffffff40;
 }
 
 .copy {
@@ -262,6 +265,34 @@
 .chapter + .chapter {
   border-top: 1px solid var(--ink);
   padding-top: calc(var(--gap) * 0.65);
+}
+.summit,
+.summit + .product {
+  margin-top: calc(var(--gap) * 0.65);
+}
+.copy .summit h2 {
+  font-size: clamp(32px, 9.3cqw, 96px);
+  font-weight: 660;
+  margin-bottom: 0.4em;
+}
+.cities {
+  font-size: clamp(17px, 4.25cqw, 40px);
+  font-weight: 555;
+  letter-spacing: -0.025em;
+  word-spacing: 0.17em;
+}
+.credit {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.credit:hover {
+  text-decoration-color: #ff850e;
+}
+.copy .product h2 {
+  font-size: clamp(29px, 7.5cqw, 78px);
+}
+.product h2 span {
+  display: block;
 }
 .audience {
   margin-top: calc(var(--gap) * 0.5);
@@ -486,6 +517,9 @@
   margin-top: 2.4em;
   border-top: 1px solid var(--line);
   padding-top: 1.8em;
+}
+.copy .study h2:first-child {
+  margin-top: 0;
 }
 .study ul {
   margin-block: 1em;

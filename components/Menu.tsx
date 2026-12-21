@@ -34,28 +34,31 @@ export default function Menu() {
 
   return (
     <header className={styles.header}>
-      <a className={styles.skip} href="#main">
+      <Link className={styles.skip} href="#main">
         Skip to content
-      </a>
+      </Link>
       <Link href="/" aria-label="Tisacode home" className={styles.logo}>
         <Logo aria-hidden="true" />
       </Link>
       <nav className={styles.nav} aria-label="Main">
         <Link href="/#services">Services</Link>
-        <div className={styles.products} ref={menu}>
+        <div className={styles.work} ref={menu}>
           <button
             ref={toggle}
             type="button"
             aria-expanded={open}
-            aria-controls="products-list"
+            aria-controls="work-list"
             onClick={() => setOpen(!open)}
           >
-            Products
+            Work
             <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
               <path d="M2 4.5 6 8l4-3.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
             </svg>
           </button>
-          <div hidden={!open} id="products-list" className={styles.dropdown}>
+          <div hidden={!open} id="work-list" className={styles.dropdown}>
+            <Link href="/work/summit-platform" onClick={() => setOpen(false)}>
+              Summit platform <Arrow direction="right" />
+            </Link>
             <Link href="/our-products" onClick={() => setOpen(false)}>
               Speak-X <Arrow direction="right" />
             </Link>

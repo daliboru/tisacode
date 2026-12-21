@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="560" viewBox="0 0 640 560" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <pattern id="keys" width="14" height="10" patternUnits="userSpaceOnUse">
+      <rect width="10" height="6" x="2" y="2" rx="1" fill="#737374"/>
+    </pattern>
+    <pattern id="shade" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path d="M0 6 6 0" stroke="#777779" stroke-width="1.2"/>
+    </pattern>
+    <!-- The same question and choices follow the poll through all four views. -->
+    <g id="question">
+      <circle cx="16" cy="16" r="16" fill="#ff850e" stroke="none"/>
+      <path d="M11 12a5 5 0 1 1 8 4q-3 2-3 4m0 4v.2" stroke="#151516" stroke-width="3.2"/>
+      <path d="M43 11h67M43 21h47" stroke="#f9f9f7" stroke-width="4"/>
+    </g>
+    <g id="choices" stroke-width="2.4">
+      <circle cx="6" cy="6" r="5"/>
+      <circle cx="6" cy="25" r="5"/>
+      <path d="M21 6h55M21 25h55"/>
+    </g>
+  </defs>
+
+  <g stroke="#666668" stroke-width="1.3">
+    <path d="M3 10h14M10 3v14m613-7h14m-7-7v14M3 543h14m-7-7v14m613-7h14m-7-7v14M312 280h16m-8-8v16"/>
+    <path d="M8 280h276m72 0h276" stroke-dasharray="1 7"/>
+  </g>
+
+  <!-- Console to phone, phone to stage, stage to report. -->
+  <g stroke="#ff850e" stroke-width="3">
+    <path d="M286 116h118m-13-10 13 10-13 10M557 137h38q16 0 16 16v151m-10-13 10 13 10-13M362 405H254m13-10-13 10 13 10"/>
+    <g fill="#ff850e">
+      <circle cx="286" cy="116" r="3"/>
+      <circle cx="557" cy="137" r="3"/>
+      <circle cx="362" cy="405" r="3"/>
+    </g>
+  </g>
+
+  <g stroke="#f9f9f7" stroke-width="2">
+    <!-- Hinged console with a recessed keyboard. -->
+    <path d="m16 183 184 44 55-33v-7L71 143l-55 33Z" fill="url(#shade)"/>
+    <path d="M200 220v7m34-24 11-6"/>
+    <g transform="matrix(1 .24 -1 .6 71 143)">
+      <rect width="184" height="55" fill="#202021"/>
+      <rect x="15" y="6" width="154" height="30" fill="url(#keys)" stroke="none"/>
+      <rect x="66" y="40" width="52" height="11" rx="2" stroke="#878789" stroke-width="1.2"/>
+    </g>
+    <g transform="matrix(1 .24 -.096 1 83 18)">
+      <rect width="184" height="125" rx="6" fill="#202021"/>
+      <rect x="8" y="9" width="168" height="107" rx="2" fill="#151516" stroke="#878789" stroke-width="1.4"/>
+      <use href="#question" x="27" y="25"/>
+      <use href="#choices" x="37" y="70"/>
+      <path d="m139 77 22 14-10 2 5 10-6 3-5-11-6 7Z" fill="#f9f9f7" stroke="none"/>
+    </g>
+
+    <!-- Handset, seen from the opposite side. -->
+    <g transform="matrix(1 -.23 .115 1 425 45)">
+      <rect x="-6" y="4" width="104" height="184" rx="17" fill="url(#shade)"/>
+      <rect width="104" height="184" rx="17" fill="#202021"/>
+      <rect x="6" y="6" width="92" height="172" rx="12" fill="#151516" stroke="#878789" stroke-width="1.4"/>
+      <path d="M42 14h20m-24 156h28" stroke-width="3"/>
+      <use href="#question" transform="translate(15 40) scale(.67)"/>
+      <use href="#choices" transform="translate(20 78) scale(.83)"/>
+      <rect x="18" y="121" width="68" height="21" rx="4" fill="#ff850e" stroke="none"/>
+      <path d="m45 131 5 5 9-10" stroke="#151516" stroke-width="3"/>
+    </g>
+
+    <!-- Stage, rigging, projection screen and lectern. -->
+    <path d="M375 313h234m-222 0v151m210-151v151" stroke="#9a9a9c"/>
+    <path d="m386 313 16-16h180l16 16M402 297l16 16 16-16 16 16 16-16 16 16 16-16 16 16 16-16 16 16 16-16 16 16" stroke="#777779" stroke-width="1.4"/>
+    <path d="M393 322h198v126H393z" fill="#202021"/>
+    <path d="M401 330h182v110H401z" fill="#151516" stroke="#878789" stroke-width="1.4"/>
+    <use href="#question" transform="translate(424 339) scale(1.2)"/>
+    <use href="#choices" transform="translate(437 391)"/>
+    <path d="M387 464h210l24 19H363Zm-24 19v10h258v-10" fill="#202021"/>
+    <path d="M363 483h258v10H363z" fill="url(#shade)"/>
+    <path d="M536 419v-9q0-10-11-10m-4 0h5" stroke-width="3"/>
+    <path d="M529 425h33v44h-33zm-5-6h43v7h-43z" fill="#151516"/>
+    <path d="M537 434h17" stroke="#ff850e" stroke-width="3"/>
+
+    <!-- A folded corner and matching poll on the exported sheet. -->
+    <g transform="matrix(1 .17 -.17 1 96 294)">
+      <path d="M-13 13h135v176H-13z" fill="url(#shade)"/>
+      <path d="M-6 6h135v176H-6z" fill="#202021"/>
+      <path d="M0 0h104l31 31v145H0z" fill="#151516"/>
+      <path d="M104 0v31h31" fill="url(#shade)"/>
+      <path d="M15 21h58m-58 10h35m-35 116h105m-105 10h67" stroke="#878789"/>
+      <use href="#question" transform="translate(15 51) scale(.94)"/>
+      <use href="#choices" x="24" y="96"/>
+    </g>
+  </g>
+
+  <g fill="#f9f9f7" font-family="SFMono-Regular, Consolas, Liberation Mono, monospace" font-size="21" letter-spacing="1" text-anchor="middle">
+    <text x="145" y="259"><tspan fill="#ff850e">01</tspan> / CONSOLE</text>
+    <text x="492" y="259"><tspan fill="#ff850e">02</tspan> / PHONE</text>
+    <text x="492" y="544"><tspan fill="#ff850e">03</tspan> / STAGE</text>
+    <text x="145" y="544"><tspan fill="#ff850e">04</tspan> / PDF</text>
+  </g>
+</svg>

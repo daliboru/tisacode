@@ -129,8 +129,8 @@ export function makeRenderer(ctx: Context, atlas: HTMLImageElement) {
   }
 
   return function draw(step: number) {
-    // Services opens the case, the six house rules identify individual parts,
-    // the case study reroutes the leads and contact closes the mechanism.
+    // The work stories start opening the case. After the six house rules
+    // identify the parts, the leads reroute and the case closes at contact.
     const open = ease(step / 1.52) * (1 - ease(step - 8))
     const rewired = ease(step - 7)
     const release = ease((step - 8.6) / 0.4)

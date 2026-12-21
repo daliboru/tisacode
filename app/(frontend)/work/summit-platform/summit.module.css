@@ -1,0 +1,59 @@
+.poll {
+  background: #151516;
+  color: #ff850e;
+}
+
+.poll.cover {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 3vh;
+}
+
+.poll figcaption {
+  font-size: min(7.7vw, 12vh);
+  line-height: 0.93;
+  font-weight: 745;
+  font-variation-settings: 'opsz' 32;
+  letter-spacing: -0.034em;
+  margin-left: -0.043em;
+}
+
+.poll.cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 1;
+  filter: none;
+  z-index: auto;
+}
+
+.poll.inline {
+  display: none;
+}
+
+@media (max-width: 799px) {
+  .poll.cover {
+    display: none;
+  }
+
+  .poll.inline {
+    display: block;
+    margin: 1.4em calc(-1 * var(--gutter));
+    padding: 1.6em var(--gutter);
+  }
+
+  .poll figcaption {
+    font-size: min(8vw, 48px);
+    margin-bottom: 0.8em;
+  }
+
+  .poll br {
+    display: none;
+  }
+
+  .poll img {
+    width: 100%;
+    max-width: 550px;
+    margin-inline: auto;
+  }
+}

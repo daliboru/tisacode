@@ -1,17 +1,20 @@
-import type { Metadata } from 'next'
 import Image from 'next/image'
 import Menu from '@/components/Menu'
 import cover from '@/public/images/our-products.webp'
 import Footer from '../_components/landing/Footer'
 import SpeakXCaseStudy from '../_components/our-products/SpeakXCaseStudy'
 import { Arrow, Label } from '../_components/Editorial'
+import { pageMetadata } from '../metadata'
 import styles from '../editorial.module.css'
 
-export const metadata: Metadata = {
-  title: 'Tisacode - our products',
+export const metadata = pageMetadata({
+  path: '/our-products',
+  title: 'Speak-X · Three language platforms. One engine. | Tisacode',
   description:
     'How Tisacode built and runs Speak-X, three language platforms with one AI tutoring engine, shared billing and room to test prices in each market.',
-}
+  image: '/images/og-speak-x.png',
+  alt: 'Speak-X asks “Where were you born?” in Hungarian, Slovenian and English.',
+})
 
 export default function OurProductsPage() {
   return (
@@ -38,7 +41,7 @@ export default function OurProductsPage() {
       </aside>
       <main id="main" className={styles.copy}>
         <div className={styles.intro}>
-          <Label>Our products · Case study 01</Label>
+          <Label>02 / Our own products</Label>
           <h1>Speak-X.</h1>
           <p>
             We run Speak-X ourselves. The people who design the AI tutor also have to work out how

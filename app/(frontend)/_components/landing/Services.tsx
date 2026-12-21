@@ -48,7 +48,7 @@ const services = [
 
 export default function Services() {
   return (
-    <section id="services" className={styles.chapter} data-step>
+    <section id="services" className={styles.chapter} data-pose={1}>
       <Label>Services</Label>
       <h2>What we do.</h2>
       <p className={styles.lead}>
