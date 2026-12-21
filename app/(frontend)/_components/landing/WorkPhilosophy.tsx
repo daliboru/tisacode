@@ -10,7 +10,7 @@ const principles = [
   {
     part: 'Product strategy',
     title: 'Change is the only spec.',
-    text: 'We pick the smallest release that can settle a real question. Will someone pay? Will the team use it? The answer decides what we build next.',
+    text: 'You built an app for freelancers. A whole agency is sharing one login. Before we send a stern email, we ask what they’d want from a team plan.',
   },
   {
     part: 'Processes',
@@ -24,8 +24,8 @@ const principles = [
   },
   {
     part: 'Data & automation',
-    title: 'Retire the copy and paste.',
-    text: 'We give each number one source, automate the routine work and make exceptions visible. A failed import should tell someone it failed. Ideally before payroll.',
+    title: 'Once is enough.',
+    text: 'If you’ve logged your hours, nobody should have to type them in again. A failed import should tell someone it failed. Ideally before payroll.',
   },
   {
     part: 'People & operations',

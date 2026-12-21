@@ -158,7 +158,8 @@
   font-weight: 620;
   text-wrap: balance;
 }
-.copy h3 {
+.copy h3,
+.copy .study h2 {
   margin-top: 1.4em;
   margin-bottom: 0.52em;
   font-size: clamp(25px, 2.07vw, 52px);
@@ -268,7 +269,8 @@
 .mono {
   color: #5c5e60;
 }
-.mono + h3 {
+.mono + h3,
+.study .mono + h2 {
   margin-top: 0.35em;
 }
 .offers {
@@ -478,7 +480,6 @@
   text-underline-offset: 0.3em;
 }
 .study {
-  margin-top: var(--gap);
   scroll-margin-top: var(--anchor, 7vh);
 }
 .study section {
@@ -494,16 +495,28 @@
 }
 .figures {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1em;
-  margin-top: 2em;
-  font-size: 0.88em;
+  margin-block: 1.2em;
+}
+.figures div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+}
+.figures dt {
+  font-size: 0.9em;
 }
 .figures dd {
-  font-size: 3.8em;
+  font-size: clamp(32px, 11cqw, 84px);
   letter-spacing: -0.05em;
   line-height: 1.2;
   font-weight: 600;
+}
+
+.source {
+  font-size: 0.84em;
+  color: #525355;
 }
 
 @media (max-width: 999px) {

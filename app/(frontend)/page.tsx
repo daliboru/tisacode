@@ -30,7 +30,10 @@ export default function HomePage() {
             light comes on.
           </h1>
           <p>Nobody remembers who wired it. Nobody wants to touch it.</p>
-          <p>We’re Tisacode. We build new software products and rewire the ones already running.</p>
+          <p>
+            We help founders figure out what’s worth building and bring it to market. We also
+            untangle the software established businesses have outgrown.
+          </p>
           <div className={styles.actions}>
             <a className={styles.button} href="#contact">
               Let’s talk <Arrow />
@@ -53,21 +56,26 @@ export default function HomePage() {
         <WorkPhilosophy />
 
         <section id="speak-x" className={styles.chapter} data-step>
-          <Label>Our products · Case study</Label>
-          <h2>Speak-X.</h2>
+          <Label>Our products · Speak-X</Label>
+          <h2>Three language platforms. One engine.</h2>
           <p className={styles.lead}>
-            Your interview is on Tuesday. Your textbook gets to conversation in chapter twelve.
+            We wanted to find out how much of a software product you actually need to rebuild when
+            entering a new market.
           </p>
+          <p>So we built Speak-X.</p>
           <p>
-            We moved the last chapter to the front. In Speak-X, you speak from lesson one. The tutor
-            listens, corrects you in a language you know and remembers what tripped you up.
+            A clerk at the consulate asks where you were born. You know the answer. Then you try to
+            say it in Hungarian.
           </p>
           <SpeakXExample />
-          <h3>Three languages. One engine.</h3>
           <p>
-            We built one system for lessons, review, accounts and billing. Hungarian, Slovenian and
-            British English each get their own content, voice and pricing. Fix a bug in the lesson
-            engine once and all three platforms get the fix.
+            Our AI tutor gives learners a chance to practise that conversation out loud before the
+            interview. The situations, voices and prices vary across Hungarian, Slovenian and
+            British English. We built the lesson engine, progress tracking and billing once.
+          </p>
+          <p>
+            We can test a new price for Slovenian lessons without touching the other two platforms.
+            Fix a bug in the lesson engine and all three get the fix.
           </p>
           <div className={styles.actions}>
             <Link className={styles.button} href="/our-products">
@@ -79,7 +87,7 @@ export default function HomePage() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              Try Speak-X <Arrow />
+              Visit Speak-X <Arrow />
             </a>
           </div>
         </section>

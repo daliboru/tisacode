@@ -10,7 +10,7 @@ import styles from '../editorial.module.css'
 export const metadata: Metadata = {
   title: 'Tisacode - our products',
   description:
-    'Software we built for ourselves. Case study: Speak-X, three language platforms on one engine, where you speak from the first lesson.',
+    'How Tisacode built and runs Speak-X, three language platforms with one AI tutoring engine, shared billing and room to test prices in each market.',
 }
 
 export default function OurProductsPage() {
@@ -26,7 +26,7 @@ export default function OurProductsPage() {
           placeholder="blur"
           priority
         />
-        <div>Start at the last chapter.</div>
+        <div>Three language platforms. One engine.</div>
         <a
           className={styles.link}
           href="https://speak-x.com/"
@@ -38,11 +38,11 @@ export default function OurProductsPage() {
       </aside>
       <main id="main" className={styles.copy}>
         <div className={styles.intro}>
-          <Label>Our products</Label>
-          <h1>Software we built for ourselves.</h1>
+          <Label>Our products · Case study 01</Label>
+          <h1>Speak-X.</h1>
           <p>
-            We’ll tell you the way we’d tell a client story. What was wrong, what we did and what
-            came out.
+            We run Speak-X ourselves. The people who design the AI tutor also have to work out how
+            much conversation a monthly subscription can pay for.
           </p>
         </div>
         <SpeakXCaseStudy />
