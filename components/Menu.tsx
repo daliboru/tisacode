@@ -34,9 +34,20 @@ export default function Menu() {
 
   return (
     <header className={styles.header}>
-      <Link className={styles.skip} href="#main">
+      <a
+        className={styles.skip}
+        href="#main"
+        onClick={event => {
+          const target = document.getElementById('main')
+          if (!target) return
+          event.preventDefault()
+          target.tabIndex = -1
+          target.focus({ preventScroll: true })
+          target.scrollIntoView()
+        }}
+      >
         Skip to content
-      </Link>
+      </a>
       <Link href="/" aria-label="Tisacode home" className={styles.logo}>
         <Logo aria-hidden="true" />
       </Link>

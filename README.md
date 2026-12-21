@@ -1,36 +1,30 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Tisacode
 
-## Getting Started
+Next.js App Router, React, strict TypeScript, Payload and Postgres. Use Node 26 and pnpm 10.
 
-First, run the development server:
+## Run locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install --frozen-lockfile
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [the homepage](http://localhost:3000) or [the guide](http://localhost:3000/guide). No model key is needed for a self-guided worksheet or the worked sample. Try the club waitlist, edit the offer, then choose **I tried it** and report a double booking. To return later choose **Save on device**, or export a JSON backup and import it under **Projects**.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Live advice is off by default. Leave `GUIDE_LIVE_ENABLED` unset or `false` to run the worksheet and sample only, even when API keys exist. See [the guide setup and architecture](GUIDE.md) for enabling DeepSeek or OpenAI, production limits, privacy, practice notes and the synthetic evaluation. [.env.example](.env.example) has placeholders for both providers.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Check changes
 
-## Learn More
+```sh
+pnpm lint
+pnpm typecheck
+pnpm test
+pnpm eval:guide
+pnpm build
+pnpm exec playwright install chromium
+pnpm test:ui
+```
 
-To learn more about Next.js, take a look at the following resources:
+The existing workshop page prerenders from Payload. A full build needs a configured **local** Postgres database with the Payload schema, a media item with alt text `workshop-may-2025` and a usable URL, and the site’s CMS settings. The subscribers module constructs a Resend client at import time. A non-empty local placeholder suffices for builds and tests. Never point local development at a production database.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Playwright starts the production build on loopback port 4318, disables live guidance and intercepts external traffic. Set `PLAYWRIGHT_CHANNEL=msedge` to use installed Edge instead of downloading Chromium. Set `GUIDE_SCREENSHOTS` to an output directory to capture the four layouts. Set `GUIDE_TEST_CMS=1` only for a loopback fixture to exercise the existing media endpoint as well.

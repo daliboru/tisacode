@@ -1,6 +1,7 @@
 import { Analytics } from '@vercel/analytics/react'
 import type { Metadata } from 'next'
 import localFont from 'next/font/local'
+import { GuideSession } from './_components/guide/Session'
 import './globals.css'
 
 const sfPro = localFont({
@@ -26,7 +27,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${inter.variable} ${sfPro.variable}  antialiased`}>{children}</body>
+      <body className={`${inter.variable} ${sfPro.variable}  antialiased`}>
+        <GuideSession>{children}</GuideSession>
+      </body>
       <Analytics />
     </html>
   )
